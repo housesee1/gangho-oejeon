@@ -270,7 +270,7 @@ function undo(){
 }
 function flash(t){const f=$('flash');f.textContent=t;f.hidden=false;clearTimeout(flashT);flashT=setTimeout(()=>f.hidden=true,3500)}
 function goLocal(why){
-  online=false;unsub?.();unsub=null;dref=null;room='';F=null;try{S=JSON.parse(ls('local')||'null')}catch(e){S=null}
+  online=false;unsub?.();unsub=null;dref=null;room='';F=null;anyCtl=true;ls('any','1');try{S=JSON.parse(ls('local')||'null')}catch(e){S=null}
   loaded=true;if(why)flash(why);render();
 }
 const cleanRoom=r=>String(r||'').toUpperCase().replace(/[^A-Z0-9가-힣]/g,'').slice(0,12);
@@ -328,7 +328,8 @@ function renderAct(){
     <label class="lbl">친구에게 받은 방 코드<input id="roomIn" maxlength="12" autocapitalize="characters" placeholder="예: K7QX2"></label>
     <button class="go" data-a="join">들어가기</button>
     <button data-a="newroom">새 방 만들기</button>
-    <p class="note">새 방을 만든 뒤 위의 ‘링크 복사’로 친구들에게 보내면 돼요. 로그인은 필요 없어요.</p>`;
+    <button data-a="local" style="background:var(--felt);color:#fff;box-shadow:none">혼자 관리하기 (이 폰에만 저장)</button>
+    <p class="note">새 방을 만든 뒤 위의 ‘링크 복사’로 친구들에게 보내면 돼요. 로그인은 필요 없어요.<br>혼자 관리하기는 서버 없이 폰 한 대로 모든 자리를 눌러 주는 방식이에요. 다시 누르면 하던 판이 이어져요.</p>`;
     return;
   }
   if(!S){
